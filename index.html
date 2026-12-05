@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
 <title>CIS*3150 study site</title>
-<meta name="description" content="Unofficial study site for CIS*3150 Theory of Computation: Midterm 1 review (guide, flashcards, quizzes, the practice test and real midterm questions) and Midterm 2, in progress.">
-<link rel="stylesheet" href="assets/style.css?v=20261111a">
+<meta name="description" content="Unofficial study site for CIS*3150 Theory of Computation: Midterm 1, Midterm 2 and cumulative final exam review: guides, flashcards, quizzes and timed practice exams.">
+<link rel="stylesheet" href="assets/style.css?v=20261205a">
 </head>
 <body>
 <header id="site-head"></header>
@@ -22,6 +22,15 @@
   <h2 class="sr-only">Units</h2>
   <ol class="unit-list">
     <li class="unit">
+      <span class="bubble" aria-hidden="true">F</span>
+      <div>
+        <h3><a href="f/index.html">Final exam</a></h3>
+        <p><b>Tuesday, December 8, 2026</b> · <span id="f-countdown"></span>. Cumulative: both midterms’ question banks merged into twelve topics, plus the Dec 1 review lecture, logical theories and resolution (L21), and NP-completeness and reductions (L25).</p>
+        <p class="unit-links"><a href="f/guide.html">Study guide</a><a href="f/cards.html">Flashcards</a><a href="f/quiz.html">Quizzes</a><a href="f/quiz.html?source=new">New material only</a><a href="f/exam.html">Practice exam</a></p>
+      </div>
+      <p class="unit-meta" id="f-meta"></p>
+    </li>
+    <li class="unit">
       <span class="bubble is-filled" aria-hidden="true">1</span>
       <div>
         <h3><a href="m1/index.html">Midterm 1</a></h3>
@@ -31,10 +40,10 @@
       <p class="unit-meta" id="m1-meta"></p>
     </li>
     <li class="unit">
-      <span class="bubble" aria-hidden="true">2</span>
+      <span class="bubble is-filled" aria-hidden="true">2</span>
       <div>
         <h3><a href="m2/index.html">Midterm 2</a></h3>
-        <p><b>Thursday, November 12, 2026, 10 a.m.</b> · <span id="m2-countdown"></span>. 32 MCQs (36 marks), 75 minutes. Grammars and ambiguity; Chomsky normal form; pushdown automata; LL(1) parsing and parsing tables; Turing machines; decidability and enumerability; the Post Correspondence Problem.</p>
+        <p>Grammars and ambiguity; Chomsky normal form; pushdown automata; LL(1) parsing and parsing tables; Turing machines; decidability and enumerability; the Post Correspondence Problem. Written Nov 12.</p>
         <p class="unit-links"><a href="m2/guide.html">Study guide</a><a href="m2/cards.html">Flashcards</a><a href="m2/quiz.html">Quizzes</a><a href="m2/exam.html">Practice exam</a></p>
       </div>
       <p class="unit-meta" id="m2-meta"></p>
@@ -42,14 +51,18 @@
   </ol>
 </main>
 <footer id="site-foot"></footer>
-<script src="assets/m1/questions.js?v=20261111a"></script>
-<script src="assets/m1/questions-prof.js?v=20261111a"></script>
-<script src="assets/m1/midterm.js?v=20261111a"></script>
-<script src="assets/m1/cards.js?v=20261111a"></script>
+<script src="assets/m1/questions.js?v=20261205a"></script>
+<script src="assets/m1/questions-prof.js?v=20261205a"></script>
+<script src="assets/m1/midterm.js?v=20261205a"></script>
+<script src="assets/m1/cards.js?v=20261205a"></script>
 <script>window.M1_COUNTS = { q: QB.length, c: CARDS.length };</script>
-<script src="assets/m2/questions.js?v=20261111a"></script>
-<script src="assets/m2/cards.js?v=20261111a"></script>
-<script src="assets/app.js?v=20261111a"></script>
+<script src="assets/f/stash.js?v=20261205a" data-unit="m1"></script>
+<script src="assets/m2/questions.js?v=20261205a"></script>
+<script src="assets/m2/cards.js?v=20261205a"></script>
+<script>window.M2_COUNTS = { q: QB.length, c: CARDS.length };</script>
+<script src="assets/f/stash.js?v=20261205a" data-unit="m2"></script>
+<script src="assets/f/final.js?v=20261205a"></script>
+<script src="assets/app.js?v=20261205a"></script>
 <script>
 (function () {
   var hist = App.storeFor('m1').get('history', []);
@@ -59,13 +72,19 @@
     meta += '<br>' + hist.length + ' practice exam' + (hist.length > 1 ? 's' : '') + ' taken, best ' + best.score + '/' + best.total;
   }
   document.getElementById('m1-meta').innerHTML = meta;
-  var h2 = App.storeFor('m2').get('history', []), meta2 = QB.length + ' questions, ' + CARDS.length + ' flashcards';
+  var h2 = App.storeFor('m2').get('history', []), meta2 = M2_COUNTS.q + ' questions, ' + M2_COUNTS.c + ' flashcards';
   if (h2.length) {
     var b2 = h2.reduce(function (b, h) { return h.score / h.total > b.score / b.total ? h : b; });
     meta2 += '<br>' + h2.length + ' practice exam' + (h2.length > 1 ? 's' : '') + ' taken, best ' + b2.score + '/' + b2.total;
   }
   document.getElementById('m2-meta').innerHTML = meta2;
-  document.getElementById('m2-countdown').innerHTML = App.countdownText(new Date(2026, 10, 12, 10), 'Midterm 2');
+  var hf = App.storeFor('f').get('history', []), metaF = QB.length + ' questions, ' + CARDS.length + ' flashcards';
+  if (hf.length) {
+    var bf = hf.reduce(function (b, h) { return h.score / h.total > b.score / b.total ? h : b; });
+    metaF += '<br>' + hf.length + ' practice exam' + (hf.length > 1 ? 's' : '') + ' taken, best ' + bf.score + '/' + bf.total;
+  }
+  document.getElementById('f-meta').innerHTML = metaF;
+  document.getElementById('f-countdown').innerHTML = App.countdownText(new Date(2026, 11, 8), 'The final');
 })();
 </script>
 </body>

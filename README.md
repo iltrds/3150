@@ -4,7 +4,8 @@ A static study site for CIS*3150 Theory of Computation (Fall 2026), organized by
 
 - `index.html`: course home listing each unit.
 - `m1/`: **Midterm 1** (written Thursday, October 8, 2026), kept for final exam review.
-- `m2/`: **Midterm 2**, built lecture by lecture (currently Lectures 6, 7, 9, 12, 13 and 14).
+- `m2/`: **Midterm 2**, Lectures 6, 7, 9, 12, 13 and 14 (written Nov 12).
+- `f/`: **Final exam** (Tue Dec 8), cumulative: both midterm banks merged into twelve topics, plus the Dec 1 review lecture, L21 (logical theories) and L25 (NP reductions).
 
 The old root URLs (`guide.html`, `quiz.html`, …) redirect to `m1/`.
 
@@ -65,6 +66,15 @@ Pages link assets with a version tag (`style.css?v=…`) so browsers fetch fresh
 ## Crossing out choices
 
 Every unanswered choice has an “abc” button that strikes it through without answering it (process of elimination); Shift + the choice’s letter does the same. Strikes are stored on the question instance (`inst.struck`), so an in-progress practice exam keeps them across navigation and resume. Choosing a struck option clears its strike, and strikes are hidden once a quiz answer is revealed.
+
+## Final exam
+
+The final unit reuses the midterm banks instead of copying them. Each `f/` page loads Midterm 1's scripts, then `assets/f/stash.js` (with `data-unit="m1"`), then Midterm 2's scripts and the stash again, then `assets/f/final.js`. The stash sets each unit's `QB`, `GROUPS` and `CARDS` aside; `final.js` maps their topics onto the final's twelve (m1 1–4 → 1–4; m2 1 → 5, 2 → 6, 3 → 7, 4 and 5 → 8, 6 → 9, 7 and 8 → 10), prefixes ids (`m1-…`, `m2-…`) and group keys (`m1:…`), and adds the new questions and cards. A fix to a midterm question therefore shows up in the final too.
+
+- **New questions** live in `tools/build_final.py`, which generates `assets/f/final.js` (`python3 tools/build_final.py`). It rotates options so correct answers spread over (a)–(d), keeps “None of these” last, and reports any question whose correct option is clearly the longest. Don't edit `final.js` by hand.
+- **Quiz filters** (`f/quiz.html`): `?source=new` (only material new since Midterm 2) and `?source=exercise` (real midterm, practice test and class-exercise questions).
+- **Practice exam**: 50 questions (3 / 4 / 4 / 4 / 4 / 4 / 4 / 4 / 4 / 5 / 5 / 5) in 120 or 100 minutes, a placeholder until the real format is known; change `EXAM` in `tools/build_final.py`.
+- Progress is stored under the `cis3150:f:` prefix.
 
 ## Adding to Midterm 2
 

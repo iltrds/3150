@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final study guide — CIS*3150</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%2333363B'/%3E%3Ctext x='16' y='21' font-size='14' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261205a">
+<style>
+  .diagram svg { width: 100%; max-width: 600px; height: auto; display: block; margin: 1.2em 0 .6em; }
+  .diagram .st { fill: var(--card); stroke: var(--ink-2); stroke-width: 1.4; }
+  .diagram .pick { fill: var(--hi-2); stroke: var(--ink); stroke-width: 2.2; }
+  .diagram .sn { font: 600 14px var(--serif); fill: var(--ink); }
+  .diagram .edge { stroke: var(--ink-2); stroke-width: 1.4; fill: none; }
+  .diagram .link { stroke: var(--ink-3); stroke-width: 1.1; fill: none; stroke-dasharray: 4 3; }
+  .diagram .lab { font: 500 13px var(--sans); fill: var(--form); }
+  .prose pre.g { font-size: 17px; }
+</style>
+</head>
+<body data-unit="f">
+<header id="site-head"></header>
+<main class="wrap">
+  <h1 style="font-size:clamp(32px,4.6vw,48px)">Final study guide</h1>
+  <p class="lede" style="margin-bottom:36px">The final is cumulative. This guide covers in full what came after Midterm 2 (the Dec 1 review lecture, Lecture 21 on logical theories and Lecture 25 on NP reductions) and points back to the midterm guides for everything else.</p>
+
+  <div class="guide-layout">
+    <nav class="toc" aria-label="Contents">
+      <ol id="toc"></ol>
+    </nav>
+
+    <article class="prose" id="guide">
+
+<h2 id="scope">What’s on the final</h2>
+<p>The Dec 1 review lecture walked through the whole course in order, so treat everything below as fair game. The exam’s length and format have not been posted on this site; both midterms were all multiple choice in the prof’s style (five choices with “None of these”, true/false, shared setups), so the practice exam here uses that style.</p>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>#</th><th>Topic</th><th>Where to read it</th><th>Practice</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Sets, relations, functions, proofs and induction</td><td><a href="../m1/guide.html#t1">Midterm 1 guide</a> + <a href="#sets">below</a></td><td><a href="quiz.html?topic=1">Quiz</a></td></tr>
+    <tr><td>2</td><td>DFAs and minimization</td><td><a href="../m1/guide.html#t2">Midterm 1 guide</a> + <a href="#automata">below</a></td><td><a href="quiz.html?topic=2">Quiz</a></td></tr>
+    <tr><td>3</td><td>NFAs, subset construction and regular expressions</td><td><a href="../m1/guide.html#t3">Midterm 1 guide</a> + <a href="#automata">below</a></td><td><a href="quiz.html?topic=3">Quiz</a></td></tr>
+    <tr><td>4</td><td>Regular pumping lemma and CFG basics</td><td><a href="../m1/guide.html#t4">Midterm 1 guide</a></td><td><a href="quiz.html?topic=4">Quiz</a></td></tr>
+    <tr><td>5</td><td>CFG design and ambiguity</td><td><a href="../m2/guide.html#t1">Midterm 2 guide</a></td><td><a href="quiz.html?topic=5">Quiz</a></td></tr>
+    <tr><td>6</td><td>Useless variables, ε- and unit rules, CNF</td><td><a href="../m2/guide.html#t2">Midterm 2 guide</a> + <a href="#useless">below</a></td><td><a href="quiz.html?topic=6">Quiz</a></td></tr>
+    <tr><td>7</td><td>PDAs and the CFL pumping lemma</td><td><a href="../m2/guide.html#t3">Midterm 2 guide</a> + <a href="#cflpump">below</a></td><td><a href="quiz.html?topic=7">Quiz</a></td></tr>
+    <tr><td>8</td><td>LL(1) parsing: FIRST, FOLLOW and the table</td><td><a href="../m2/guide.html#t4">Midterm 2 guide</a>, <a href="../m2/guide.html#t5">tables</a></td><td><a href="quiz.html?topic=8">Quiz</a></td></tr>
+    <tr><td>9</td><td>Turing machines</td><td><a href="../m2/guide.html#t6">Midterm 2 guide</a></td><td><a href="quiz.html?topic=9">Quiz</a></td></tr>
+    <tr><td>10</td><td>Decidability, enumerability, diagonalization and PCP</td><td><a href="../m2/guide.html#t7">Midterm 2 guide</a>, <a href="../m2/guide.html#t8">PCP</a></td><td><a href="quiz.html?topic=10">Quiz</a></td></tr>
+    <tr><td>11</td><td>Logical theories and resolution <span class="tag lecture">New</span></td><td><a href="#logic">below</a> (L21)</td><td><a href="quiz.html?topic=11">Quiz</a></td></tr>
+    <tr><td>12</td><td>Complexity and NP reductions <span class="tag lecture">New</span></td><td><a href="#np">below</a> (L25)</td><td><a href="quiz.html?topic=12">Quiz</a></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="plan">A plan for the last few days</h2>
+<ol>
+  <li><b>Saturday: the new material.</b> Read <a href="#logic">logic</a> and <a href="#np">NP reductions</a> below, then <a href="quiz.html?source=new">quiz only the new material</a> until you can do the Smith proof, a Skolemization and the 3-SAT → Vertex Cover numbers without notes.</li>
+  <li><b>Sunday: a full practice exam.</b> Take the <a href="exam.html">50-question exam</a> under time. The overview page then lists the topics where you lost the most marks.</li>
+  <li><b>Monday: weak topics and real questions.</b> Quiz your two worst topics, then <a href="quiz.html?source=exercise">every question from the real midterms, practice test and class exercises</a>. The prof reuses his own question shapes.</li>
+  <li><b>Tuesday morning: the cheat sheet.</b> Read the <a href="#cheat">cheat sheet</a> below and both midterm cheat sheets (<a href="../m1/guide.html#cheat">Midterm 1</a>, <a href="../m2/guide.html#cheat">Midterm 2</a>). Don’t start anything new.</li>
+</ol>
+
+<h2 id="sets">Sets, relations and induction (review lecture)</h2>
+<p>The review opened with set exercises that hinge on the difference between ∅ (no elements) and {∅} (one element, which is ∅).</p>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Statement</th><th>Answer</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>{∅} ∩ {177, {∅}, {∅, {∅}}} = {∅}</td><td>False</td><td>The right set’s elements are 177, {∅} and {∅, {∅}}. ∅ itself is not one of them, so the intersection is ∅.</td></tr>
+    <tr><td>∅ ⊆ ∅</td><td>True</td><td>∅ is a subset of every set.</td></tr>
+    <tr><td>∅ ∈ ∅</td><td>False</td><td>∅ has no elements.</td></tr>
+    <tr><td>∅ ∈ {∅}</td><td>True</td><td>It is the one element.</td></tr>
+    <tr><td>∅ ⊆ {∅}</td><td>True</td><td>∅ is a subset of every set.</td></tr>
+  </tbody>
+</table>
+</div>
+<ul>
+  <li><b>Equivalence relation</b>: reflexive, symmetric and transitive. R = {(a,a), (a,c), (b,b), (c,a), (c,c)} on {a, b, c} is one, with classes {a, c} and {b}. Reflexive + <em>anti</em>symmetric + transitive is a partial order instead.</li>
+  <li><b>Relation tables</b>: an X in row a, column b is the pair (a, b), row first.</li>
+  <li><b>Power set</b>: |℘(A)| = 2^|A|.</li>
+  <li><b>Strong induction (stamps)</b>: every amount n ≥ 8¢ is made of 3¢ and 5¢ stamps. Base cases 8 = 3 + 5, 9 = 3 + 3 + 3, 10 = 5 + 5; for n ≥ 11, use n − 3 and add a 3¢ stamp. Three base cases because the step jumps by 3. 7¢ is impossible.</li>
+</ul>
+<p class="practice-link"><a href="quiz.html?topic=1">Quiz Topic 1</a></p>
+
+<h2 id="automata">The review lecture’s automata examples</h2>
+<h3 id="dfa-review">The DFA with F = {q₀}</h3>
+<p>States q₀–q₃ track two parities: a 0 swaps q₀ ↔ q₂ and q₁ ↔ q₃; a 1 swaps q₀ ↔ q₁ and q₂ ↔ q₃. Only q₀ (even 0s, even 1s) accepts, so the language is <b>strings with an even number of 0s and an even number of 1s</b> (1001 yes; 110 no).</p>
+<h3 id="nfa-review">The NFA with F = {q₂}</h3>
+<p>δ(q₀, 1) = {q₁, q₂}, δ(q₁, 0) = {q₁}, δ(q₁, 1) = {q₂}, δ(q₂, 0) = {q₀}, everything else ∅. It accepts 1, 11, 101 and 1001 and rejects 0, 10 and 110. The subset construction from {q₀} reaches six sets: {q₀}, {q₁, q₂}, {q₀, q₁}, {q₂}, {q₁} and ∅.</p>
+<h3 id="min-review">Minimization</h3>
+<p>For a: (b, f), b: (g, c), c: (a, c), e: (h, f), f: (c, g), g: (g, e), h: (g, c) with F = {c}: start from {c} and the rest, split any block whose members go to different blocks, and repeat. It settles at <b>{a, e}, {b, h}, {c}, {f}, {g}</b>: five states. Remove unreachable states first.</p>
+<p class="practice-link"><a href="quiz.html?topic=2,3">Quiz Topics 2 and 3</a></p>
+
+<h2 id="useless">Useless variables</h2>
+<p>A variable X is <b>useful</b> if S ⇒* αXβ ⇒* w for some terminal string w. Otherwise it is useless, for one of two reasons:</p>
+<ol>
+  <li><b>It generates nothing</b>: no terminal string comes out of X (B → Bc never stops).</li>
+  <li><b>It is unreachable</b>: no derivation from S ever produces X.</li>
+</ol>
+<p><b>Order matters: remove type 1 first, then type 2.</b> In S → AB | a, A → b, B → Bc, B generates nothing, so S → AB goes. Only then is A unreachable. Result: S → a. Checking reachability first would wrongly keep A.</p>
+<p>Second example: S → aS | A | C, A → a, B → aa, C → aCb. C generates nothing (it always keeps a C); B is unreachable. Result: S → aS | A, A → a.</p>
+<p>The full simplification order from the review: useless variables, ε-productions, unit productions, then CNF (details in the <a href="../m2/guide.html#t2">Midterm 2 guide</a>).</p>
+<p class="practice-link"><a href="quiz.html?topic=6">Quiz Topic 6</a></p>
+
+<h2 id="cflpump">The pumping lemma for context-free languages</h2>
+<p>If A is context-free, there is a p such that every s ∈ A with |s| ≥ p can be split <b>s = uvxyz</b> with</p>
+<ol>
+  <li>uvⁱxyⁱz ∈ A for every i ≥ 0,</li>
+  <li>|vy| &gt; 0 (v and y are not both empty),</li>
+  <li>|vxy| ≤ p.</li>
+</ol>
+<p><b>Why it holds:</b> a long string has a tall parse tree, so some path repeats a variable A. The part between the two A’s can be repeated (uv²xy²z) or cut out (uxz).</p>
+<div class="callout"><span class="label">Regular vs context-free pumping</span>
+  <ul>
+    <li>Regular: s = xyz (3 parts), |xy| ≤ p, |y| &gt; 0. Context-free: s = uvxyz (5 parts), |vxy| ≤ p, |vy| &gt; 0.</li>
+    <li>Both lemmas only ever prove a language is <b>not</b> in the class. A language that pumps may still be outside it.</li>
+    <li>Classic use: aⁿbⁿcⁿ. In aᵖbᵖcᵖ, vxy is at most p long, so it touches at most two of the three blocks; pumping unbalances the counts.</li>
+  </ul>
+</div>
+<p class="practice-link"><a href="quiz.html?topic=7">Quiz Topic 7</a></p>
+
+<h2 id="logic">Logical theories and resolution (Lecture 21)</h2>
+<h3 id="truth">Truth, proof and decidability</h3>
+<ul>
+  <li><b>Theorem</b>: a statement established by proof within a formal system. <b>Proof</b>: a finite logical derivation from axioms and inference rules.</li>
+  <li><b>Truth is semantic</b> (it depends on the interpretation). <b>Provability is syntactic</b> (it depends only on the rules). Goldbach’s Conjecture is the lecture’s example of a statement whose truth is unknown.</li>
+  <li><b>Can an algorithm decide every truth? No.</b> Propositional logic is decidable by truth tables, but mathematics can express “program P halts on x”, and the Halting Problem is undecidable.</li>
+  <li>The three formal statements: 1 says there are infinitely many primes, 2 is Fermat’s Last Theorem (aⁿ + bⁿ ≠ cⁿ for n &gt; 2), 3 says there are infinitely many twin primes (p and p + 2 both prime).</li>
+</ul>
+<h3 id="models">Models, consistency, soundness, completeness</h3>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>Logical theory</td><td>The logic plus a set of axioms. Theorems are what the axioms and inference rules derive.</td></tr>
+    <tr><td>Consistent</td><td>No contradiction can be derived. If a theory has a model, it is consistent.</td></tr>
+    <tr><td>Independent axioms</td><td>Neither proves the other. Show it with a model where one is true and the other false.</td></tr>
+    <tr><td>Sound</td><td>Every theorem is true in the model: “nothing but the truth” (precision 100%).</td></tr>
+    <tr><td>Complete</td><td>Every true statement is a theorem: “the whole truth” (recall 100%).</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Adding axioms removes models: associativity of sum(x, y, z) is satisfied by addition, multiplication and string concatenation; adding commutativity rules out concatenation.</p>
+<h3 id="rules">Inference rules</h3>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Rule</th><th>From</th><th>Infer</th></tr></thead>
+  <tbody>
+    <tr><td>Modus Ponens (MP)</td><td>P → Q, P</td><td>Q</td></tr>
+    <tr><td>Modus Tollens (MT)</td><td>P → Q, ~Q</td><td>~P</td></tr>
+    <tr><td>Hypothetical Syllogism (HS)</td><td>P → Q, Q → R</td><td>P → R</td></tr>
+    <tr><td>Disjunctive Syllogism (DS)</td><td>P ∨ Q, ~P</td><td>Q</td></tr>
+    <tr><td>Addition (Add)</td><td>P</td><td>P ∨ Q</td></tr>
+    <tr><td>Simplification (Simp)</td><td>P ∧ Q</td><td>P</td></tr>
+    <tr><td>Implication (Impl)</td><td colspan="2">P → Q ≡ ~P ∨ Q</td></tr>
+    <tr><td>Double negation, De Morgan</td><td colspan="2">~~P ≡ P; ~(P ∨ Q) ≡ ~P ∧ ~Q; ~(P ∧ Q) ≡ ~P ∨ ~Q</td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>Mrs. Smith:</b> 1. N → S, 2. S → (C ∨ B), 3. N, 4. ~C. Then 5. S (MP 1, 3), 6. C ∨ B (MP 2, 5), 7. B (DS 6, 4).</p>
+<h3 id="resolution">Resolution</h3>
+<p>Put everything in clause form (sets of literals joined by ∨). Two clauses with a complementary pair resolve to everything else: {B, C} and {¬B, ¬D} give {C, ¬D}; {D} and {¬D} give □, the empty clause, a contradiction.</p>
+<p><b>To prove a query, add its negation and derive □.</b> For Mrs. Smith: {¬N, S}, {¬S, C, B}, {N}, {¬C} and the negated goal {¬B}. {¬N, S} with {N} gives {S}; with {¬S, C, B} gives {C, B}; with {¬C} gives {B}; with {¬B} gives □.</p>
+<ul>
+  <li>A ∧ B → C becomes one clause {¬A, ¬B, C}.</li>
+  <li>D → (E ∧ F) becomes two clauses {¬D, E} and {¬D, F}.</li>
+  <li>(A ∨ B) → C becomes {¬A, C} and {¬B, C}.</li>
+</ul>
+<h3 id="skolem">First-order clause form and Skolemization</h3>
+<ol>
+  <li>Eliminate → and ↔.</li>
+  <li>Move ¬ inside (¬∀x P becomes ∃x ¬P; ¬∃x P becomes ∀x ¬P).</li>
+  <li>Rename variables so each quantifier has its own.</li>
+  <li><b>Skolemize</b>: an ∃ with no ∀ before it becomes a new constant (∃x p(x) → p(A)); an ∃ inside ∀x becomes a function of x (∀x ∃y p(x, y) → ∀x p(x, f(x))), because the y can depend on x.</li>
+  <li>Move ∀ to the front (prenex form), then drop it.</li>
+  <li>Distribute ∨ over ∧ to get CNF, and split into clauses.</li>
+</ol>
+<p><b>Class exercise:</b> ∀x[(∀y P(x, y)) → ¬∀y(Q(x, y) → R(x, y))]. Eliminate →: ¬∀y P(x, y) ∨ ¬∀y(¬Q(x, y) ∨ R(x, y)). Move ¬ in and rename: ∃y ¬P(x, y) ∨ ∃z (Q(x, z) ∧ ¬R(x, z)). Skolemize with two different functions, y → f(x), z → g(x). Distribute: <b>{¬P(x, f(x)), Q(x, g(x))}</b> and <b>{¬P(x, f(x)), ¬R(x, g(x))}</b>.</p>
+<p><b>Translation:</b> “A man builds a boat” is ∃x, y [man(x) ∧ build(x, y) ∧ boat(y)]. Use ∧ under ∃ and → under ∀.</p>
+<p class="practice-link"><a href="quiz.html?topic=11">Quiz Topic 11</a></p>
+
+<h2 id="np">Complexity and NP reductions (Lecture 25)</h2>
+<h3 id="pnp">P, NP and running times</h3>
+<ul>
+  <li>Binary search: lg n. Merge sort: n lg n. Brute-force SAT on n variables: 2ⁿ assignments (2⁶⁰ ≈ 10¹⁸).</li>
+  <li><b>NP</b>: a proposed answer (certificate) can be <b>checked</b> in polynomial time: a truth assignment for SAT, k vertices for Vertex Cover, a filled grid for Sudoku.</li>
+  <li><b>Vertex Cover</b>: k vertices that touch every edge. <b>Clique</b>: k vertices all adjacent. <b>HAM-CYCLE</b>: a cycle through every vertex once.</li>
+</ul>
+<h3 id="reductions">Reductions and the direction trap</h3>
+<p>A ≤ₚ B means a polynomial-time f with <b>x YES for A ⇔ f(x) YES for B</b>. Then B is at least as hard as A. To prove a new problem B is hard, <b>reduce a known-hard problem to B</b>: 3-SAT ≤ₚ Vertex Cover. Vertex Cover ≤ₚ SAT proves nothing about Vertex Cover’s hardness.</p>
+<p><b>The four steps:</b> (1) B ∈ NP, (2) pick a known NP-complete A, (3) build f in polynomial time, (4) prove both directions. All four: NP-complete. Steps 2–4 only: NP-hard.</p>
+<p><b>Cook–Levin</b> (Cook 1971, Levin 1973): CIRCUIT-SAT is NP-complete, proved from scratch once. Then the tree: CIRCUIT-SAT → SAT → 3-SAT → CLIQUE → VERTEX-COVER → HAM-CYCLE → TSP, and 3-SAT → SUBSET-SUM → PARTITION.</p>
+<h3 id="sat3">SAT → 3-SAT</h3>
+<ul>
+  <li>A clause with L &gt; 3 literals becomes <b>L − 2 clauses with L − 3 new variables</b>: (a ∨ b ∨ c ∨ d ∨ e) → (a ∨ b ∨ y₁)(¬y₁ ∨ c ∨ y₂)(¬y₂ ∨ d ∨ e).</li>
+  <li>If the true literal is c: y’s before it are T, after it F (y₁ = T, y₂ = F). If no original literal is true, the y’s force each other true and the last clause fails.</li>
+  <li>Short clauses: (a ∨ b) → (a ∨ b ∨ b); (a) → (a ∨ a ∨ a).</li>
+  <li>From an arbitrary formula, use the Tseitin transformation (linear size), not the distributive law (can blow up exponentially).</li>
+</ul>
+<h3 id="vc">3-SAT → Vertex Cover</h3>
+<p>For n variables and m clauses: an edge x — ¬x for each variable, a triangle for each clause (one corner per literal), and a link from each corner to the variable vertex with the same literal. Ask for a cover of size <b>k = n + 2m</b>. The graph has 2n + 3m vertices and n + 6m edges.</p>
+<div class="diagram" role="img" aria-label="Vertex cover gadget for (x or y or not z) and (not x or not y or z). Top row: variable edges x to not x, y to not y, z to not z. Two clause triangles below, each corner linked to its literal. Highlighted cover: x, not y, not z, and two corners of each triangle: y and not z in the first, not x and z in the second.">
+<svg viewBox="0 0 600 310" aria-hidden="true">
+  <path class="edge" d="M60 50H140M250 50H330M440 50H520"/>
+  <path class="edge" d="M110 260L190 170L270 260Z"/>
+  <path class="edge" d="M340 260L420 170L500 260Z"/>
+  <path class="link" d="M110 260L60 50M190 170L250 50M270 260L520 50M340 260L140 50M420 170L330 50M500 260L440 50"/>
+  <circle class="pick" cx="60" cy="50" r="19"/><text class="sn" x="60" y="55" text-anchor="middle">x</text>
+  <circle class="st" cx="140" cy="50" r="19"/><text class="sn" x="140" y="55" text-anchor="middle">¬x</text>
+  <circle class="st" cx="250" cy="50" r="19"/><text class="sn" x="250" y="55" text-anchor="middle">y</text>
+  <circle class="pick" cx="330" cy="50" r="19"/><text class="sn" x="330" y="55" text-anchor="middle">¬y</text>
+  <circle class="st" cx="440" cy="50" r="19"/><text class="sn" x="440" y="55" text-anchor="middle">z</text>
+  <circle class="pick" cx="520" cy="50" r="19"/><text class="sn" x="520" y="55" text-anchor="middle">¬z</text>
+  <circle class="st" cx="110" cy="260" r="19"/><text class="sn" x="110" y="265" text-anchor="middle">x</text>
+  <circle class="pick" cx="190" cy="170" r="19"/><text class="sn" x="190" y="175" text-anchor="middle">y</text>
+  <circle class="pick" cx="270" cy="260" r="19"/><text class="sn" x="270" y="265" text-anchor="middle">¬z</text>
+  <circle class="pick" cx="340" cy="260" r="19"/><text class="sn" x="340" y="265" text-anchor="middle">¬x</text>
+  <circle class="st" cx="420" cy="170" r="19"/><text class="sn" x="420" y="175" text-anchor="middle">¬y</text>
+  <circle class="pick" cx="500" cy="260" r="19"/><text class="sn" x="500" y="265" text-anchor="middle">z</text>
+  <text class="lab" x="190" y="300" text-anchor="middle">clause 1: x ∨ y ∨ ¬z</text>
+  <text class="lab" x="420" y="300" text-anchor="middle">clause 2: ¬x ∨ ¬y ∨ z</text>
+</svg>
+</div>
+<p>For φ = (x ∨ y ∨ ¬z) ∧ (¬x ∨ ¬y ∨ z): n = 3, m = 2, so <b>k = 7</b>, with 12 vertices and 15 edges. The highlighted cover takes x, ¬y, ¬z on the variable edges, meaning x = T, y = F, z = F, which satisfies φ. Each triangle needs two corners; the corner left out (x in clause 1, ¬y in clause 2) must have its link covered from above, so its literal is true. A brute-force search confirms no cover of size 6 exists.</p>
+<h3 id="clique">CLIQUE → Vertex Cover</h3>
+<p>S is a clique in G ⇔ S is an independent set in the complement Ḡ ⇔ V − S is a vertex cover of Ḡ. A clique of size m becomes a cover of size |V| − m. For the homework (Vertex Cover ≤ₚ Dominating Set), the lecture’s hint is to watch for isolated vertices.</p>
+<p class="practice-link"><a href="quiz.html?topic=12">Quiz Topic 12</a></p>
+
+<h2 id="cheat">Final cheat sheet and traps</h2>
+<div class="callout"><span class="label">New material</span>
+  <ul>
+    <li>Truth is semantic, provability syntactic. Sound = only truths are theorems; complete = all truths are theorems.</li>
+    <li>MT: P → Q, ~Q ⊢ ~P. DS: P ∨ Q, ~P ⊢ Q. Don’t mix them up with MP and HS.</li>
+    <li>Resolution proves a query by adding its <b>negation</b> and deriving □.</li>
+    <li>Skolem constant if no ∀ is in front; Skolem function of the ∀ variables otherwise, with a new name each time.</li>
+    <li>Reduce <b>from</b> the known-hard problem <b>to</b> the new one. Both directions of ⇔.</li>
+    <li>SAT → 3-SAT: L − 2 clauses, L − 3 new variables. 3-SAT → VC: k = n + 2m, 2n + 3m vertices, n + 6m edges.</li>
+    <li>CFL pumping: uvxyz, |vxy| ≤ p, |vy| &gt; 0. Regular: xyz, |xy| ≤ p, |y| &gt; 0.</li>
+    <li>Useless variables: remove the ones that generate nothing first, then the unreachable ones.</li>
+  </ul>
+</div>
+<p>Then read the earlier cheat sheets: <a href="../m1/guide.html#cheat">Midterm 1</a> (sets, DFAs, NFAs, regex, pumping) and <a href="../m2/guide.html#cheat">Midterm 2</a> (CNF, PDAs, LL(1), Turing machines, decidability, PCP).</p>
+
+    </article>
+  </div>
+</main>
+<footer id="site-foot"></footer>
+<script src="../assets/app.js?v=20261205a"></script>
+<script>
+(function () {
+  var toc = document.getElementById('toc'), heads = document.querySelectorAll('#guide h2[id], #guide h3[id]');
+  var links = [];
+  heads.forEach(function (h) {
+    var a = document.createElement('a'); a.href = '#' + h.id;
+    a.textContent = h.childNodes[0].textContent.trim();
+    var li = document.createElement('li');
+    if (h.tagName === 'H3') li.className = 'sub';
+    li.appendChild(a); toc.appendChild(li); links.push([h, a]);
+  });
+  function onScroll() {
+    var y = window.scrollY + 120, active = links[0];
+    links.forEach(function (p) { if (p[0].offsetTop <= y) active = p; });
+    links.forEach(function (p) { p[1].classList.toggle('active', p === active); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+</body>
+</html>

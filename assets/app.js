@@ -8,7 +8,9 @@
     m1: { id: 'm1', name: 'Midterm 1', date: new Date(2026, 9, 8), prefix: 'cis3150:', pages: UNIT_PAGES,
           foot: 'Midterm 1 was written Thu Oct 8, 2026. Based on Sipser, <i>Introduction to the Theory of Computation</i>, the course lecture slides, the Oct 6 practice test and questions from the midterm itself.' },
     m2: { id: 'm2', name: 'Midterm 2', date: new Date(2026, 10, 12, 10), prefix: 'cis3150:m2:', pages: UNIT_PAGES,
-          foot: 'Midterm 2 is Thursday, November 12, 2026, 10 a.m.: 32 MCQs worth 36 marks in 75 minutes, no partial marks. Based on Sipser §2.1–2.2, 3.1, 4.2 and 5.2, Aho §2.4, the course lecture slides and lecture videos, and the Oct 27 and Nov 10 class exercises.' }
+          foot: 'Midterm 2 was written Thu Nov 12, 2026 (32 MCQs, 36 marks, 75 minutes). Based on Sipser §2.1–2.2, 3.1, 4.2 and 5.2, Aho §2.4, the course lecture slides and lecture videos, and the Oct 27 and Nov 10 class exercises.' },
+    f: { id: 'f', name: 'Final exam', date: new Date(2026, 11, 8), prefix: 'cis3150:f:', pages: UNIT_PAGES,
+          foot: 'The final is Tuesday, December 8, 2026. Cumulative: both midterms’ question banks plus the Dec 1 review lecture, L21 (logical theories) and L25 (NP reductions).' }
   };
   var unitId = (document.body && document.body.getAttribute('data-unit')) || '';
   var UNIT = UNITS[unitId] || null;
@@ -82,7 +84,7 @@
     var head = document.getElementById('site-head');
     if (head) {
       head.className = 'site-head';
-      var pages = UNIT ? UNIT.pages : [['m1/index.html', 'Midterm 1'], ['m2/index.html', 'Midterm 2']];
+      var pages = UNIT ? UNIT.pages : [['f/index.html', 'Final'], ['m1/index.html', 'Midterm 1'], ['m2/index.html', 'Midterm 2']];
       var nav = pages.map(function (p) {
         return '<a href="' + p[0] + '"' + (UNIT && p[0] === here ? ' aria-current="page"' : '') + '>' + p[1] + '</a>';
       }).join('');
@@ -156,6 +158,8 @@
     if (opts.showMeta !== false) {
       meta += '<span class="tag">' + TOPICS[q.t].short + '</span><span class="tag">' + q.s + '</span>';
       if (q.src === 'lecture') meta += '<span class="tag lecture">From lecture</span>';
+      if (q.rev) meta += '<span class="tag lecture">Review lecture</span>';
+      if (UNIT && UNIT.id === 'f' && (q.unit === 'm1' || q.unit === 'm2')) meta += '<span class="tag">' + (q.unit === 'm1' ? 'Midterm 1' : 'Midterm 2') + ' bank</span>';
       if (q.pt) meta += '<span class="tag practice">Practice test Q' + q.pt + '</span>';
       if (q.mt) meta += '<span class="tag practice">Midterm 1 Q' + q.mt + '</span>';
       if (q.ex) meta += '<span class="tag practice">Class exercise ' + (q.exd || 'Oct 27') + (typeof q.ex === 'number' ? ' Q' + q.ex : '') + '</span>';
